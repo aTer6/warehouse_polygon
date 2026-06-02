@@ -1,0 +1,14 @@
+<launch>
+  <!-- МАГИЯ: Автоматически подключаем модели стеллажей из папки пакета -->
+  <env name="GAZEBO_MODEL_PATH" value="$(find warehouse_polygon)/models:$(optenv GAZEBO_MODEL_PATH)" />
+
+  <!-- Запускаем твой полигон -->
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+    <arg name="world_name" value="$(find warehouse_polygon)/worlds/my_world.world"/>
+    <arg name="paused" value="false"/>
+    <arg name="use_sim_time" value="true"/>
+    <arg name="gui" value="true"/>
+    <arg name="headless" value="false"/>
+    <arg name="debug" value="false"/>
+  </include>
+</launch>
